@@ -23,7 +23,6 @@ async function loadLoginData(){
          };
          loginArray.push(user);
     }
-    checkGuest();
 }
 
 /**this function makes the logon to ur account 
@@ -34,6 +33,10 @@ function login(){
     let email = document.getElementById('email').value;
     let pw =document.getElementById('password').value;
     let checkbox = document.getElementById('checkbox');
+    if(email === "" || pw === ""){
+        showSnackbar('Bitte gib Email und Passwort ein!');
+        return;
+    }
     let check = checkLogin(email, pw);
     let isChecked = checkbox.checked;
     if(check.match&&isChecked){
